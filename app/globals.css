@@ -1,0 +1,89 @@
+/* Hacker terminal theme */
+:root {
+  --bg: #0a0f0a;
+  --panel: #0d140d;
+  --text: #e6ffe6;
+  --muted: #9be09b;
+  --accent: #00ff88;
+  --accent-dim: #00cc70;
+  --border: #113311;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0)) , var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px rgba(0,255,136,0.05), 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px){ .grid-2{ grid-template-columns: 1fr; } }
+
+.label { color: var(--muted); font-size: 12px; margin-bottom: 8px; text-transform: uppercase; }
+.input, .select, .textarea {
+  width: 100%;
+  background: #0b130b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.textarea { min-height: 140px; resize: vertical; }
+
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+.button {
+  background: var(--accent);
+  color: #001a0d;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button:disabled { opacity: 0.6; cursor: not-allowed; }
+.button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent-dim); }
+
+.kpi {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+.kpi > div { background: #0a130f; border: 1px solid var(--border); padding: 10px; border-radius: 8px; text-align: center; }
+.kpi strong { color: var(--accent); font-size: 18px; display: block; }
+
+.output {
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer { opacity: 0.7; font-size: 12px; text-align: center; margin-top: 24px; }
